@@ -1,0 +1,18 @@
+{
+  "installCommand": "bun install",
+  "buildCommand": "bun run build",
+  "rewrites": [
+    {
+      "source": "/((?!\\.well-known/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" }
+      ]
+    }
+  ]
+}

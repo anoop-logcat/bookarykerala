@@ -1,0 +1,1 @@
+ALTER TABLE public.books ADD COLUMN IF NOT EXISTS cover_reviewed_at timestamptz, ADD COLUMN IF NOT EXISTS cover_reviewed_by uuid;

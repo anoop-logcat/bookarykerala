@@ -1,0 +1,160 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1789237788242,
+      "tag": "0000_fix_rentals_return_request_bypass",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1789364813951,
+      "tag": "0001_lock_reader_profile_and_rental_updates",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789364884862,
+      "tag": "0002_add_safe_profile_patch",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1789364952217,
+      "tag": "0003_restore_guarded_profile_self_update_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1789365350404,
+      "tag": "0004_restrict_app_assets_to_admins",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1789365538270,
+      "tag": "0005_remove_direct_profile_updates_and_lock_trigger_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1791317435407,
+      "tag": "0006_library_logo",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792317926577,
+      "tag": "0007_book_description_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795022272760,
+      "tag": "0008_push_subscriptions_and_dispatch",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795026781996,
+      "tag": "0009_restrict_role_checks_and_push_secret",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795165574640,
+      "tag": "0010_require_confirmed_email_for_staff_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796020577087,
+      "tag": "0011_fix_delivered_staff_loan_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796240537331,
+      "tag": "0012_ad_page_placements",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796242344401,
+      "tag": "0013_reader_cancel_rental_request",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796366283842,
+      "tag": "0014_allow_admin_personal_loans",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796569630223,
+      "tag": "0015_allow_librarian_personal_loans",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796635044090,
+      "tag": "0016_books_isbn_cache",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796710339218,
+      "tag": "0017_book_metadata_matches",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796970024935,
+      "tag": "0018_metadata_matches_sources_and_used",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797357115264,
+      "tag": "0019_book_works_stock_rank",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797879495970,
+      "tag": "0020_notify_staff_new_suggestion",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797881163562,
+      "tag": "0021_rental_alerts_merge_and_cancel",
+      "breakpoints": true
+    }
+  ]
+}

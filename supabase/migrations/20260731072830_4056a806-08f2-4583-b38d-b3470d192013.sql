@@ -1,0 +1,1 @@
+ALTER FUNCTION public.title_key_of(_title text, _author text) SET search_path = public;

@@ -1,0 +1,1 @@
+ALTER TABLE public.advertisements ADD COLUMN IF NOT EXISTS placements text[] NOT NULL DEFAULT '{}'::text[];

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "sdk_version": "0.24.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://ofiizdxluwxkkvuczvqb.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "bookary-mcp",
+      "version": "0.1.0",
+      "title": "Bookary"
+    },
+    "tools": [
+      {
+        "name": "list_libraries",
+        "title": "List libraries",
+        "description": "List all Bookary libraries with slug, name, and location. Use the slug with `search_books` to scope results.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "search_books",
+        "title": "Search books",
+        "description": "Search the Bookary catalog by title (English or Malayalam), author, or shelf code. Returns up to `limit` matching works with rack, availability, and rating.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Free text: title, author, or shelf/rack code."
+            },
+            "library_slug": {
+              "description": "Optional library slug to scope the search (e.g. 'safdar-hashmi-mayyil').",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Max results (default 20).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_rentals",
+        "title": "List my rentals",
+        "description": "List the signed-in reader's rentals (active, delivered, returned) with book title, status, and due date. RLS scopes results to the caller.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "status": {
+              "description": "Filter by rental state (default 'all'). 'active' = anything not yet returned.",
+              "type": "string",
+              "enum": [
+                "all",
+                "active",
+                "returned"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+
+REVOKE ALL ON FUNCTION public._actor_name(uuid) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public._book_meta(uuid) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public._fanout_staff_notify(uuid, text, text, text, uuid, text) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.assign_next_waitlist() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.log_book_change() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.log_rental_change() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.log_role_change() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.log_waitlist_change() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.notify_rental_created() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.notify_rental_status() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.notify_staff_new_request() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.prevent_admin_role_escalation() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.rentals_reset_dates_on_delivered() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.rentals_restrict_user_updates() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.rentals_sync_book_availability() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.set_updated_at() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.sync_profile_card() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.expire_stale_reservations() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.enqueue_my_due_reminders() FROM PUBLIC, anon, authenticated;
+
+REVOKE ALL ON FUNCTION public.ad_stats(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_grant_librarian(text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_grant_librarian_for_library(text, uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_list_librarians() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_list_staff_roles() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_list_users() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_revoke_librarian(text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_revoke_librarian_for_library(text, uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.admin_set_user_role(text, app_role, boolean) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.librarian_add_member(text, text, text, text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.librarian_decide_suggestion(uuid, text, text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.librarian_log_rental(uuid, uuid, timestamptz, timestamptz, timestamptz) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.librarian_mark_rented(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.librarian_mark_returned(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.librarian_set_availability(uuid, text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.librarian_set_return(uuid, timestamptz) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.library_members(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.library_top_readers(uuid, integer) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.staff_search_members(text, integer) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.staff_user_summary(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.staff_users_by_ids(uuid[]) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.user_rental_history(uuid, uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.my_librarian_library_ids(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.my_staff_libraries() FROM PUBLIC, anon;
+
+REVOKE ALL ON FUNCTION public.claim_reservation(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.decline_reservation(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.set_my_phone(text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.top_up_wallet(numeric) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.waitlist_position(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.reading_insights(uuid) FROM PUBLIC, anon;
+
+REVOKE ALL ON FUNCTION public.has_role(uuid, app_role) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.has_role_in_library(uuid, app_role, uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.is_staff_for_library(uuid) FROM PUBLIC, anon;

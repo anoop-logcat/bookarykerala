@@ -1,0 +1,582 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Suppress platform attribution overlays; retain integration selectors. */
+#lovable-badge,
+[id^="lovable-badge"],
+a[href*="lovable.dev"][target="_blank"],
+a[href*="lovable.app"][aria-label*="Lovable" i],
+[data-lovable-badge] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-malayalam: var(--malayalam);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Noto Serif Malayalam", "Manjari", serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Deep midnight indigo base, inspired by the Bookary look */
+  --background: oklch(0.16 0.04 280);
+  --foreground: oklch(0.96 0.01 280);
+
+  --surface: oklch(0.21 0.05 280);
+  --surface-elevated: oklch(0.26 0.06 280);
+
+  --card: oklch(0.21 0.05 280);
+  --card-foreground: oklch(0.96 0.01 280);
+  --popover: oklch(0.22 0.05 280);
+  --popover-foreground: oklch(0.96 0.01 280);
+
+  --primary: oklch(0.66 0.21 285);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.28 0.06 280);
+  --secondary-foreground: oklch(0.96 0.01 280);
+
+  --muted: oklch(0.26 0.04 280);
+  --muted-foreground: oklch(0.72 0.03 280);
+
+  --accent: oklch(0.7 0.18 50);            /* warm amber accent */
+  --accent-foreground: oklch(0.18 0.04 50);
+
+  --malayalam: oklch(0.82 0.13 75);        /* gold for Malayalam script */
+
+  --destructive: oklch(0.62 0.24 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.32 0.04 280 / 60%);
+  --input: oklch(0.3 0.04 280);
+  --ring: oklch(0.66 0.21 285);
+}
+
+.dark { /* same — app is dark by default */
+  --background: oklch(0.16 0.04 280);
+  --foreground: oklch(0.96 0.01 280);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS/Android auto-zoom on input focus (needs >=16px font). */
+  @media (max-width: 768px) {
+    input, textarea, select {
+      font-size: 16px;
+    }
+  }
+
+  /* Dark, subtle scrollbar so no white/light strip shows in the right rail. */
+  html {
+    scrollbar-color: oklch(0.35 0.05 280) transparent;
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.32 0.05 280 / 70%);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.44 0.08 280 / 90%);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+  ::-webkit-scrollbar-corner { background: transparent; }
+
+  /* Respect device safe areas (notches, home indicator, status bar). */
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-x {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+
+  img, video { max-width: 100%; height: auto; }
+
+  /* Native-app feel on touch devices: no pull-to-refresh, no 300ms double-tap
+     zoom delay, and no accidental text selection while tapping fast. */
+  html, body {
+    overscroll-behavior-y: none;
+  }
+
+  html {
+    touch-action: manipulation;
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  label,
+  summary,
+  .glass-card,
+  .cover {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Keep real text content selectable/editable. */
+  input,
+  textarea,
+  select,
+  [contenteditable="true"],
+  p,
+  pre,
+  code,
+  .selectable {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Snappier tap targets on touch devices */
+  @media (hover: none) {
+    button, a { -webkit-touch-callout: none; }
+  }
+
+  /* Standalone (installed PWA) — treat like a native app */
+  @media (display-mode: standalone) {
+    html, body { overscroll-behavior: none; }
+  }
+
+
+  body {
+    background-color: var(--background);
+  }
+  /* Fixed backdrop on its own compositor layer: no full-page repaint while scrolling. */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, oklch(0.34 0.13 290 / 35%), transparent 60%),
+      radial-gradient(50rem 35rem at 110% 10%, oklch(0.4 0.13 30 / 18%), transparent 60%);
+    transform: translateZ(0);
+  }
+
+  .font-manjari {
+    font-family: "Manjari", var(--font-sans);
+  }
+
+  .font-mal {
+    font-family: var(--font-serif);
+    font-feature-settings: "ss01";
+  }
+}
+
+/* Book cover gradient palettes */
+@layer components {
+  .cover { @apply relative overflow-hidden rounded-xl flex flex-col justify-between p-5 text-white shadow-lg; aspect-ratio: 2 / 3; }
+  .cover-violet   { background: linear-gradient(155deg, #4c1d95, #1e1b4b 60%, #0b0a1f); }
+  .cover-midnight { background: linear-gradient(160deg, #1e1b4b, #0c1024 70%); }
+  .cover-plum     { background: linear-gradient(160deg, #4a044e, #1f0a23 80%); }
+  .cover-rust     { background: linear-gradient(160deg, #9a3412, #3a1208 80%); }
+  .cover-teal     { background: linear-gradient(160deg, #134e4a, #042f2e 80%); }
+  .cover-forest   { background: linear-gradient(160deg, #14532d, #052016 80%); }
+  .cover-oxblood  { background: linear-gradient(160deg, #7f1d1d, #1f0606 80%); }
+  .cover-amber    { background: linear-gradient(160deg, #b45309, #3b1d04 80%); }
+  .cover-crimson  { background: linear-gradient(160deg, #9f1239, #2a0612 80%); }
+  .cover-butter   { background: linear-gradient(160deg, #ca8a04, #3b2a04 80%); }
+  .cover-rose     { background: linear-gradient(160deg, #be185d, #2a061a 80%); }
+  .cover-wine     { background: linear-gradient(160deg, #6b21a8, #1f0838 80%); }
+  .cover-sage     { background: linear-gradient(160deg, #4d7c0f, #1c2a08 80%); }
+  .cover-fog      { background: linear-gradient(160deg, #475569, #0f172a 80%); }
+  .cover-cobalt   { background: linear-gradient(160deg, #1e40af, #0b1733 80%); }
+  .cover-gold     { background: linear-gradient(160deg, #a16207, #2b1a04 80%); }
+  .cover-stone    { background: linear-gradient(160deg, #44403c, #0f0d0c 80%); }
+  .cover-indigo   { background: linear-gradient(160deg, #4338ca, #110f33 80%); }
+
+  .cover::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,0.18), transparent 50%),
+      linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.35));
+    pointer-events: none;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] uppercase tracking-wider text-white/80;
+  }
+
+  .glass-card {
+    /* No backdrop blur: blurring behind hundreds of cards made scrolling lag. */
+    background: linear-gradient(180deg, oklch(0.24 0.05 280 / 94%), oklch(0.2 0.05 280 / 94%));
+    border: 1px solid oklch(0.32 0.04 280 / 50%);
+  }
+}
+
+/* ================================================================
+   Book-opening loader — used by <BookLoader /> for slow data areas.
+   Pure CSS: a closed book whose front cover swings open on a hinge,
+   with three pages fanning underneath in sequence.
+   ================================================================ */
+.book-loader--sm { --bl-w: 40px !important; --bl-h: 52px !important; }
+.book-loader--xs { --bl-w: 18px !important; --bl-h: 24px !important; }
+.book-loader {
+  display: block;
+  --bl-w: 72px;
+  --bl-h: 92px;
+  --bl-primary: oklch(0.62 0.19 295);
+  --bl-accent: oklch(0.82 0.16 85);
+  --bl-page: oklch(0.96 0.02 90);
+  --bl-spine: oklch(0.35 0.08 295);
+  position: relative;
+  width: var(--bl-w);
+  height: var(--bl-h);
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+.book-loader__cover,
+.book-loader__page {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--bl-w) / 2);
+  height: 100%;
+  transform-origin: left center;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.book-loader__cover--back {
+  background: linear-gradient(135deg, var(--bl-primary), var(--bl-spine));
+  transform: rotateY(0deg);
+  z-index: 1;
+}
+.book-loader__cover--front {
+  background: linear-gradient(135deg, var(--bl-primary), var(--bl-spine));
+  animation: book-loader-cover 1.6s ease-in-out infinite;
+  z-index: 6;
+}
+.book-loader__cover--front::after {
+  content: "";
+  position: absolute;
+  inset: 22% 18% auto 12%;
+  height: 8%;
+  border-radius: 2px;
+  background: var(--bl-accent);
+  opacity: 0.9;
+}
+.book-loader__page {
+  background: var(--bl-page);
+  animation: book-loader-page 1.6s ease-in-out infinite;
+  z-index: 2;
+}
+.book-loader__page--1 { animation-delay: 0.10s; z-index: 4; }
+.book-loader__page--2 { animation-delay: 0.20s; z-index: 3; }
+.book-loader__page--3 { animation-delay: 0.30s; z-index: 2; }
+.book-loader__spine {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--bl-spine), oklch(0.25 0.06 295));
+  border-radius: 2px;
+  z-index: 7;
+}
+@keyframes book-loader-cover {
+  0%    { transform: rotateY(0deg); }
+  45%, 55% { transform: rotateY(-160deg); }
+  100%  { transform: rotateY(0deg); }
+}
+@keyframes book-loader-page {
+  0%    { transform: rotateY(0deg); }
+  50%   { transform: rotateY(-150deg); }
+  100%  { transform: rotateY(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-loader__cover--front,
+  .book-loader__page { animation-duration: 3s; }
+}
+
+/* ================================================================
+   Landing page — near-black navy, purple/amber glow, starfield.
+   ================================================================ */
+@layer components {
+  .landing-shell {
+    background:
+      radial-gradient(80rem 50rem at 20% -10%, oklch(0.32 0.12 295 / 45%), transparent 60%),
+      radial-gradient(60rem 40rem at 95% 20%, oklch(0.42 0.12 60 / 22%), transparent 60%),
+      radial-gradient(70rem 50rem at 50% 110%, oklch(0.3 0.11 290 / 35%), transparent 65%),
+      oklch(0.12 0.035 285);
+  }
+
+  .landing-starfield {
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, oklch(0.9 0.02 280 / 55%), transparent),
+      radial-gradient(1px 1px at 38% 8%, oklch(0.9 0.02 280 / 45%), transparent),
+      radial-gradient(1.5px 1.5px at 62% 30%, oklch(0.9 0.02 280 / 40%), transparent),
+      radial-gradient(1px 1px at 80% 14%, oklch(0.9 0.02 280 / 55%), transparent),
+      radial-gradient(1px 1px at 25% 45%, oklch(0.9 0.02 280 / 35%), transparent),
+      radial-gradient(1.5px 1.5px at 88% 52%, oklch(0.9 0.02 280 / 35%), transparent),
+      radial-gradient(1px 1px at 8% 70%, oklch(0.9 0.02 280 / 40%), transparent),
+      radial-gradient(1.5px 1.5px at 55% 75%, oklch(0.9 0.02 280 / 30%), transparent),
+      radial-gradient(1px 1px at 92% 85%, oklch(0.9 0.02 280 / 40%), transparent),
+      radial-gradient(1px 1px at 33% 88%, oklch(0.9 0.02 280 / 30%), transparent);
+  }
+
+  .landing-gold-text {
+    background: linear-gradient(160deg, oklch(0.95 0.06 95), oklch(0.82 0.15 85) 45%, oklch(0.7 0.18 70));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .landing-gold-btn {
+    background: linear-gradient(160deg, oklch(0.82 0.16 85), oklch(0.72 0.18 65));
+    color: oklch(0.18 0.04 70);
+    box-shadow: 0 8px 30px -8px oklch(0.78 0.17 75 / 45%);
+  }
+  .landing-gold-btn:hover {
+    box-shadow: 0 10px 38px -8px oklch(0.78 0.17 75 / 60%);
+    filter: brightness(1.05);
+  }
+
+  .landing-glass {
+    background: linear-gradient(180deg, oklch(0.22 0.05 285 / 55%), oklch(0.17 0.045 285 / 55%));
+    border: 1px solid oklch(0.4 0.06 285 / 30%);
+    backdrop-filter: blur(10px);
+  }
+  .landing-glass:hover {
+    border-color: oklch(0.78 0.17 75 / 35%);
+  }
+
+  /* Scroll reveal */
+  .landing-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .landing-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Device mockups */
+  .landing-phone {
+    position: relative;
+    border-radius: 2.25rem;
+    padding: 0.5rem;
+    background: linear-gradient(160deg, oklch(0.38 0.05 285), oklch(0.18 0.04 285));
+    box-shadow:
+      0 40px 90px -30px oklch(0.05 0.02 285 / 90%),
+      0 0 60px -20px oklch(0.6 0.16 300 / 45%);
+  }
+  .landing-phone img {
+    display: block;
+    width: 100%;
+    border-radius: 1.85rem;
+  }
+  .landing-phone::after {
+    content: "";
+    position: absolute;
+    inset: 0.5rem;
+    border-radius: 1.85rem;
+    pointer-events: none;
+    background: linear-gradient(200deg, oklch(1 0 0 / 12%), transparent 45%);
+  }
+  .landing-phone-notch {
+    position: absolute;
+    top: 0.85rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32%;
+    height: 1.1rem;
+    border-radius: 999px;
+    background: oklch(0.1 0.02 285);
+    z-index: 2;
+  }
+  .landing-float {
+    animation: landing-float 8s ease-in-out infinite;
+  }
+  .landing-float-slow {
+    animation: landing-float 9s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+  .landing-tilt {
+    transform: perspective(1400px) rotateY(-12deg) rotateX(4deg);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .landing-tilt:hover {
+    transform: perspective(1400px) rotateY(-4deg) rotateX(1deg) translateY(-6px);
+  }
+  .landing-glass-lift {
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+  .landing-glass-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px -28px oklch(0.05 0.02 285 / 90%);
+  }
+}
+
+@keyframes landing-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-reveal { opacity: 1; transform: none; transition: none; }
+  .landing-float,
+  .landing-float-slow { animation: none; }
+  .landing-tilt { transform: none; }
+}
+
+
+/* Glow pulse for highlighted calls-to-action (e.g. Library profile on home) */
+@utility glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+  box-shadow:
+    0 0 18px color-mix(in oklch, var(--color-primary) 35%, transparent),
+    0 0 36px color-mix(in oklch, var(--color-primary) 18%, transparent);
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 18px color-mix(in oklch, var(--color-primary) 35%, transparent),
+      0 0 36px color-mix(in oklch, var(--color-primary) 18%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 26px color-mix(in oklch, var(--color-primary) 55%, transparent),
+      0 0 52px color-mix(in oklch, var(--color-primary) 28%, transparent);
+  }
+}
+
+
+@keyframes landing-rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes landing-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.landing-rise { animation: landing-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.landing-shimmer {
+  background: linear-gradient(110deg, currentColor 40%, var(--accent) 50%, currentColor 60%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: landing-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, landing-shimmer 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-rise, .landing-shimmer { animation: none; }
+}
+
+
+/* ================================================================
+   Phone tables: rows become stacked cards so admin/librarian screens
+   never scroll sideways. Cell labels come from the table header
+   (data-label, filled in by useStackedTableLabels).
+   ================================================================ */
+@media (max-width: 639px) {
+  table.mobile-stack, table.mobile-stack > tbody, table.mobile-stack > tbody > tr, table.mobile-stack > tbody > tr > td {
+    display: block; width: 100% !important;
+  }
+  table.mobile-stack > thead { display: none; }
+  table.mobile-stack > tbody > tr {
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 0.75rem;
+  }
+  table.mobile-stack > tbody > tr > td {
+    position: static !important;
+    padding: 0.2rem 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    min-width: 0 !important;
+    max-width: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  table.mobile-stack > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  main select { max-width: 100%; min-width: 0; }
+}

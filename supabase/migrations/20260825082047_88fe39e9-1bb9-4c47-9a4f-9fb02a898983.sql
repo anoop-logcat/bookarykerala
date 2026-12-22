@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.book_copies_for_work(uuid) TO anon, authenticated;

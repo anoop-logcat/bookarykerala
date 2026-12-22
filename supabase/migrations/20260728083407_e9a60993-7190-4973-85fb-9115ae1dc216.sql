@@ -1,0 +1,14 @@
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX IF NOT EXISTS rentals_user_created_idx ON public.rentals (user_id, rented_at DESC);
+CREATE INDEX IF NOT EXISTS rentals_active_user_idx ON public.rentals (user_id) WHERE returned_at IS NULL;
+CREATE INDEX IF NOT EXISTS rentals_due_idx ON public.rentals (due_at) WHERE returned_at IS NULL;
+CREATE INDEX IF NOT EXISTS waitlist_book_created_idx ON public.waitlist (book_id, created_at);
+CREATE INDEX IF NOT EXISTS waitlist_user_idx ON public.waitlist (user_id);
+CREATE INDEX IF NOT EXISTS library_posts_library_created_idx ON public.library_posts (library_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS library_post_comments_post_idx ON public.library_post_comments (post_id, created_at);
+CREATE INDEX IF NOT EXISTS books_title_trgm_idx ON public.books USING gin (title gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS books_title_ml_trgm_idx ON public.books USING gin (title_ml gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS books_author_trgm_idx ON public.books USING gin (author gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS books_author_ml_trgm_idx ON public.books USING gin (author_ml gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS books_library_rating_idx ON public.books (library_id, rating DESC);
+CREATE INDEX IF NOT EXISTS books_library_title_idx ON public.books (library_id, title);

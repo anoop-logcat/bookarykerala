@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bookary.app",
+      "sha256_cert_fingerprints": [
+        "EB:4E:B9:9D:51:8F:E9:7B:E8:39:53:89:DA:8C:92:E5:FB:C3:C7:CD:88:95:DB:F1:7B:D6:2B:96:B3:91:25:F6",
+        "92:A0:9F:10:1E:BF:B6:FB:C1:C6:D7:C2:79:BD:D4:29:6E:2A:6C:42:F0:BB:20:50:E0:46:56:AB:C2:71:48:76"
+      ]
+    }
+  }
+]
